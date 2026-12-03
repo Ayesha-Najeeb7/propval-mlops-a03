@@ -1,0 +1,45 @@
+# Environment / secrets
+.env
+*.pem
+*.ppk
+aws_credentials*
+.aws/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env.local
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data (regenerate with include/ml/load_data.py)
+data/*.csv
+
+# Artifacts (models, logs, predictions are reproducible / large)
+artifacts/**
+!artifacts/.gitkeep
+
+# Airflow / Astro local state
+airflow/logs/
+airflow/.astro/
+airflow/airflow_settings.yaml
+logs/
+.astro/
+airflow.db
+airflow.cfg
+webserver_config.py
+
+# Build / packaging
+*.tar.gz
+*.zip
+dist/
+build/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
