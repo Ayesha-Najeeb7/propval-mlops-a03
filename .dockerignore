@@ -1,0 +1,39 @@
+# Keep the API image lean — only app/, include/ and artifacts/champion/ are needed.
+.git
+.gitignore
+.github
+.venv
+venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.env
+*.pem
+*.zip
+*.tar.gz
+
+# Layers not used by the serving image
+airflow/
+dags/
+frontend/
+client/
+aws/
+scripts/
+data/
+logs/
+.astro/
+
+# Artifacts: ship only the champion model + metadata
+artifacts/*
+!artifacts/champion/
+artifacts/archive/
+artifacts/candidates/
+artifacts/predictions/
+artifacts/working/
+artifacts/prediction_log.jsonl
+
+# Docs
+*.md
