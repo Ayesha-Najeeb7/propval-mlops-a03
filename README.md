@@ -267,6 +267,14 @@ curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" \
 Base image `python:3.11.9-slim`, runs as UID 10001 (`propval`), installs only
 `requirements-api.txt`, and ships `app/`, `include/` and `artifacts/champion/`.
 
+Verified locally — image size **185 MB**, `id` inside the container reports
+`uid=10001(propval)`, and the container served:
+
+```
+{"status":"ok","model_loaded":true,"model_version":"2.0.0"}
+{"predicted_median_value":4.4332,"model_version":"2.0.0","latency_ms":83.9658,"inference_source":"local"}
+```
+
 ---
 
 ## 5. Milestone 3 — AWS Free Tier deployment
