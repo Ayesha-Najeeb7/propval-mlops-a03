@@ -1,0 +1,18 @@
+# Mounts the repository root (dags/, include/, data/, artifacts/) into every
+# Airflow container so the DAGs, shared ML package and artifacts stay in one
+# place at the repo root while Astro runs from the airflow/ sub-folder.
+x-propval-mounts: &propval-mounts
+  - ../dags:/usr/local/airflow/dags:rw
+  - ../include:/usr/local/airflow/include:rw
+  - ../data:/usr/local/airflow/data:rw
+  - ../artifacts:/usr/local/airflow/artifacts:rw
+
+services:
+  scheduler:
+    volumes: *propval-mounts
+  dag-processor:
+    volumes: *propval-mounts
+  api-server:
+    volumes: *propval-mounts
+  triggerer:
+    volumes: *propval-mounts

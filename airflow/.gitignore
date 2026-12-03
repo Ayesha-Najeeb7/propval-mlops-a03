@@ -1,0 +1,3 @@
+.astro/
+logs/
+airflow_settings.yaml
