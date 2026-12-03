@@ -1,0 +1,5 @@
+# Binary assets: never apply line-ending conversion
+*.pdf binary
+*.png binary
+*.jpg binary
+*.joblib binary
