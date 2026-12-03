@@ -116,6 +116,11 @@ astro dev start         # builds the image and starts the local Airflow stack
 Airflow UI: <http://localhost:8080> (default Astro login `admin` / `admin`) — confirm
 **zero DAG import errors**. Stop later with `astro dev stop` (or `astro dev kill`).
 
+> On the machine this was built on, port 8080 is occupied by Oracle XML DB, so the
+> project is configured with `astro config set webserver.port 8081` and the UI is at
+> <http://localhost:8081>. Remove `webserver.port` from `airflow/.astro/config.yaml`
+> to go back to the default 8080.
+
 > If you prefer Astro at the repository root instead, run `astro dev init` in the root
 > and rename this backend image to `Dockerfile.api` — the FastAPI image is built with
 > `docker build -f Dockerfile .` either way.
@@ -376,6 +381,10 @@ EC2 instance stopped/terminated, Lambda Function URL removed) and screenshot it.
 ---
 
 ## 6. Measured results
+
+Screenshots for the report live in `docs/screenshots/`, indexed by task in
+[`docs/EVIDENCE.md`](docs/EVIDENCE.md); `scripts/capture_terminal.ps1` and
+`scripts/cdp_shot.py` reproduce them.
 
 ### Table 1 — Model candidate evaluation and promotion benchmark
 
