@@ -143,9 +143,10 @@ def batch_scoring_pipeline() -> None:
             or context.get("dag_run").run_id  # type: ignore[union-attr]
         )
         safe_run_id = re.sub(r"[^A-Za-z0-9_.-]", "_", run_id)
+        # copyfile (not copy2) so bind-mounted volumes do not fail on utime.
         PREDICTIONS_DIR.mkdir(parents=True, exist_ok=True)
         out = PREDICTIONS_DIR / f"batch_{safe_run_id}.csv"
-        shutil.copy2(inference["predictions_path"], out)
+        shutil.copyfile(inference["predictions_path"], out)
 
         payload = {
             "output_path": str(out),

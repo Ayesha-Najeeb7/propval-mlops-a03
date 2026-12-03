@@ -1,7 +1,5 @@
-# Extra Python packages installed into the Astro Airflow image
-numpy==2.1.3
-pandas==2.2.3
+# Extra Python packages installed into the Astro Airflow image.
+# Astro Runtime 3.4-1 ships Python 3.14 with numpy and pandas preinstalled, so
+# only the modelling packages are added here (pinned, with cp314 wheels).
 scikit-learn==1.9.1
 joblib==1.6.0
-
-astro-run-dag # This package is needed for the astro run command. It will be removed before a deploy

@@ -394,8 +394,13 @@ Screenshots for the report live in `docs/screenshots/`, indexed by task in
 | Model A — RandomForestRegressor (16,512 rows) | 0.4859 | 0.3205 | 0.8264 | Challenger — passes gate, not best |
 | Model B — HistGradientBoostingRegressor (16,512 rows) | 0.4475 | 0.2939 | **0.8528** | **Promoted → v2.0.0** (R² ≥ 0.78, ΔR² = 0.2363 ≥ 0.005) |
 
-Evaluated on `data/eval_holdout.csv` (2,064 rows, never used for training).
-Candidate training time: Model A ≈ 5.6 s, Model B ≈ 3.1 s (well under two minutes).
+Evaluated on `data/eval_holdout.csv` (2,064 rows, never used for training). These numbers
+come from a real `retrain_and_promote_pipeline` run in Astro Airflow (run
+`manual__2026-12-03T18:08:56`, 42.7 s end to end): `decide_promotion` branched to
+`promote_challenger`, v1.0.0 was archived to `artifacts/archive/v1.0.0/` and
+`artifacts/champion/metrics.json` was rewritten as v2.0.0.
+Candidate training time inside the container: Model A 18.9 s, Model B 19.4 s
+(5.6 s / 3.1 s on the host) — well under the two-minute budget.
 
 ### Table 2 — FastAPI endpoint verification matrix (local, `client/test_client.py`)
 

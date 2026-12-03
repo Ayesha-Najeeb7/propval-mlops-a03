@@ -252,19 +252,21 @@ def retrain_and_promote_pipeline() -> None:
         new_version = _bump_major(old_version)
 
         # Archive the existing champion -> artifacts/archive/v<old_version>/
+        # copyfile (not copy2): copying mtime/permissions onto a bind-mounted
+        # Windows volume raises PermissionError inside the Airflow container.
         archived_to = None
         if CHAMPION_MODEL.exists():
             archive_target = ARCHIVE_DIR / f"v{old_version}"
             archive_target.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(CHAMPION_MODEL, archive_target / "model.joblib")
+            shutil.copyfile(CHAMPION_MODEL, archive_target / "model.joblib")
             if CHAMPION_METRICS.exists():
-                shutil.copy2(CHAMPION_METRICS, archive_target / "metrics.json")
+                shutil.copyfile(CHAMPION_METRICS, archive_target / "metrics.json")
             archived_to = str(archive_target)
             print(f"[promote] archived champion v{old_version} -> {archived_to}")
 
         # Install the winner as the new champion
         CHAMPION_DIR.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(best["model_path"], CHAMPION_MODEL)
+        shutil.copyfile(best["model_path"], CHAMPION_MODEL)
 
         metadata = {
             "model_version": new_version,
